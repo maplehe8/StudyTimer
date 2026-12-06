@@ -2,7 +2,9 @@
 
 A Pomodoro timer for macOS and Windows. Keep it above your work or tuck it into the Mac menu bar or Windows notification area. The dial shows how much time remains. Click the time to edit it, or choose **New session** to plan focus periods and breaks around the time you have.
 
-<img src="docs/timer.png" width="305" height="570" alt="Full-size and compact dark-mode timers on a light background."> <img src="docs/timer-light.png" width="305" height="570" alt="Full-size and compact light-mode timers on a dark background.">
+<img src="docs/timer.png" width="267" height="366" alt="Full-size StudyTimer in dark mode."> <img src="docs/timer-light.png" width="267" height="366" alt="Full-size StudyTimer in light mode.">
+
+<img src="docs/timer-compact-dark.png" width="180" height="140" alt="Compact StudyTimer in dark mode."> <img src="docs/timer-compact-light.png" width="180" height="140" alt="Compact StudyTimer in light mode.">
 
 Use the gear to set durations, skip either kind of break, choose a completion sound, or change the appearance. Drag a corner to switch between the full dial and the compact timer.
 
