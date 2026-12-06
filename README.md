@@ -1,6 +1,6 @@
-## StudyTimer for MacOS and Windows
+# StudyTimer for MacOS and Windows
 
-# A customizable minimalistic "Apple-like" pomodoro study timer for both MacOS and Windows.
+## A customizable minimalistic "Apple-like" pomodoro study timer for both MacOS and Windows.
 
 <img src="docs/timer.png" width="267" height="366" alt="Full-size StudyTimer in dark mode."> <img src="docs/timer-light.png" width="267" height="366" alt="Full-size StudyTimer in light mode.">
 
