@@ -1,6 +1,6 @@
-# StudyTimer
+## StudyTimer for MacOS and Windows
 
-A Pomodoro timer for macOS and Windows. Keep it above your work or tuck it into the Mac menu bar or Windows notification area. The dial shows how much time remains. Click the time to edit it, or choose **New session** to plan focus periods and breaks around the time you have.
+# A customizable minimalistic "Apple-like" pomodoro study timer for both MacOS and Windows.
 
 <img src="docs/timer.png" width="267" height="366" alt="Full-size StudyTimer in dark mode."> <img src="docs/timer-light.png" width="267" height="366" alt="Full-size StudyTimer in light mode.">
 
