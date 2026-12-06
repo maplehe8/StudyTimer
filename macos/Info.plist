@@ -6,8 +6,8 @@
     <key>CFBundleIdentifier</key><string>studio.interval.pomodoro</string>
     <key>CFBundleName</key><string>StudyTimer</string>
     <key>CFBundleDisplayName</key><string>StudyTimer</string>
-    <key>CFBundleShortVersionString</key><string>1.0</string>
-    <key>CFBundleVersion</key><string>1</string>
+    <key>CFBundleShortVersionString</key><string>1.0.1</string>
+    <key>CFBundleVersion</key><string>2</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleIconFile</key><string>StudyTimer.icns</string>
     <key>LSMinimumSystemVersion</key><string>26.0</string>
