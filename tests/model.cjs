@@ -1,0 +1,10 @@
+const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm");
+const ctx=vm.createContext({});vm.runInContext(fs.readFileSync(require("node:path").join(__dirname, "../windows/ui/model.js"),"utf8")+";globalThis.Timer=Session",ctx);let at=1e9;const Timer=ctx.Timer;
+let m=new Timer(null,()=>at);const fresh=()=>{at=1e9;m=new Timer(null,()=>at);};
+assert.equal(m.left,1500);m.toggle();at+=5000;assert.equal(m.left,1495);m.toggle();at+=6000;assert.equal(m.left,1495);m.set("focus",11);assert.equal(m.left,6);m.toggle();at+=6100;assert(m.due());assert.equal(m.s.phase,"short");assert.equal(m.left,300);
+m.set("shortEnabled",false);assert.equal(m.s.phase,"focus");assert.equal(m.s.round,2);
+fresh();m.set("periods",1);m.set("focus",3);m.toggle();at+=3001;assert(m.due());assert.equal(m.s.draft.step,"goal");m.recovery();assert(m.s.until);assert.equal(m.s.phase,"long");m.advance();assert.equal(m.s.draft.step,"goal");
+m.s.draft.total=65;m.next();m.s.draft.every=30;m.next();m.s.draft.rest=5;m.next();m.next();assert.equal(m.count,3);assert.equal(m.left,30);m.advance();assert.equal(m.left,5);m.advance();m.advance();m.advance();assert.equal(m.left,5);assert.equal(m.s.phase,"focus");m.advance();assert.equal(m.s.draft.step,"goal");
+fresh();m.toggle();at+=7000;m.beginEdit();m.s.edit.value=90;m.endEdit(true);assert(m.s.until);assert.equal(m.left,90);assert.equal(m.s.total,97);let restored=new Timer(JSON.parse(JSON.stringify(m.s)),()=>at);assert.equal(restored.left,90);
+m.beginEdit();m.s.draft=m.newDraft(null);m.s.draft.total=600;m.next();m.noBreaks();assert.equal(m.s.draft.step,"review");m.next();assert.equal(m.left,600);assert.equal(m.count,1);
+console.log("PASS pause/resume, duration edits, disabled breaks, final-period planner, recovery, partial periods, no breaks, restore");
