@@ -851,9 +851,7 @@ LRESULT CALLBACK windowProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         showPanel(true);
         return 0;
     case trayEvent:
-        if (l == WM_LBUTTONUP)
-            togglePanel();
-        else if (l == WM_RBUTTONUP || l == WM_CONTEXTMENU)
+        if (l == WM_LBUTTONUP || l == WM_RBUTTONUP || l == WM_CONTEXTMENU)
             contextMenu();
         return 0;
     case WM_TIMER:

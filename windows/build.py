@@ -25,16 +25,17 @@ INTERFACES = {
     "NavigationHandler": "ICoreWebView2NavigationStartingEventHandler",
     "PreviewHandler": "ICoreWebView2CapturePreviewCompletedHandler",
 }
-MANIFEST = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+VERSION = "1.0.1"
+MANIFEST = f"""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
-  <assemblyIdentity version="1.0.0.0" processorArchitecture="*" name="Interval.Timer" type="win32"/>
+  <assemblyIdentity version="{VERSION}.0" processorArchitecture="*" name="Interval.Timer" type="win32"/>
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
     <security><requestedPrivileges>
       <requestedExecutionLevel level="asInvoker" uiAccess="false"/>
     </requestedPrivileges></security>
   </trustInfo>
   <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1"><application>
-    <supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}"/>
+    <supportedOS Id="{{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}}"/>
   </application></compatibility>
 </assembly>
 """
@@ -110,7 +111,7 @@ def package(arch, exe, dll, sdk, toolchain):
         (toolchain / "LICENSE.TXT", "Licenses/LLVM-MinGW.txt"),
         (toolchain / "aarch64-w64-mingw32/share/mingw32/COPYING", "Licenses/MinGW.txt"),
     ]
-    dest = DIST / f"StudyTimer-1.0-Windows-{arch}.zip"
+    dest = DIST / f"StudyTimer-{VERSION}-Windows-{arch}.zip"
     staged = dest.with_suffix(".tmp")
     today = date.today()
     with ZipFile(staged, "w") as archive:
