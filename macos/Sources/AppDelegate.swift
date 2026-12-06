@@ -90,11 +90,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
             symbol?.isTemplate = true
             button.image = symbol
             button.font = NSFont.monospacedDigitSystemFont(ofSize: 12, weight: .medium)
-            button.target = self
-            button.action = #selector(statusClicked(_:))
-            button.sendAction(on: [.leftMouseUp, .rightMouseUp])
         }
         menu.delegate = self
+        status.menu = menu
         configurePanel()
         displayFrames = currentDisplayFrames()
         NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(spaceChanged),
@@ -210,18 +208,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         button.title = showCountdown ? " " + store.timeText : ""
         let summary = "\(store.session.phase.title), \(store.timeText)\(state)"
         button.setAccessibilityLabel("StudyTimer, \(summary)")
-    }
-
-    @objc private func statusClicked(_ sender: NSStatusBarButton) {
-        let event = NSApp.currentEvent
-        if event?.type == .rightMouseUp || event?.modifierFlags.contains(.control) == true {
-            status.menu = menu
-            sender.performClick(nil)
-        } else if wantsPanelVisible {
-            minimize()
-        } else {
-            showPanel()
-        }
     }
 
     private func showPanel(animated: Bool = true) {
@@ -511,8 +497,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         let item = menu.addItem(withTitle: title, action: action, keyEquivalent: key)
         item.target = self
     }
-
-    func menuDidClose(_ menu: NSMenu) { status.menu = nil }
 
     @objc private func togglePanel() {
         if wantsPanelVisible { minimize() } else { showPanel() }
