@@ -6,7 +6,9 @@
 
 <img src="docs/timer-compact-dark.png" width="180" height="140" alt="Compact StudyTimer in dark mode."> <img src="docs/timer-compact-light.png" width="180" height="140" alt="Compact StudyTimer in light mode.">
 
-Use the gear to set durations, skip either kind of break, choose a completion sound, or change the appearance. Drag a corner to switch between the full dial and the compact timer.
+Click the timer in the menu bar or notification area and choose **Show Timer** to reopen the window. Use the gear to set durations, skip either kind of break, choose a completion sound, or change the appearance. Drag a corner to switch between the full dial and the compact timer.
+
+[Download StudyTimer for Mac or Windows](https://github.com/maplehe8/StudyTimer/releases/latest)
 
 ## Build for macOS
 
