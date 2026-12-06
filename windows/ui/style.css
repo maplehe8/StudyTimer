@@ -1,0 +1,866 @@
+@font-face {
+  font-family: "StudyTimer UI";
+  src: url("data:font/woff2;base64,__INTER_FONT__") format("woff2");
+  font-weight: 100 900;
+  font-display: block;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: light;
+  --ink: #1d1d1f;
+  --secondary: rgb(30 31 33 / 0.57);
+  --glass: rgb(248 252 255 / 0.63);
+  --surface: #f3f3f5;
+  --track: rgb(20 25 34 / 0.075);
+  --thumb: #dcdcdc;
+  --divider: rgb(31 32 36 / 0.15);
+  --rim: rgb(0 0 0 / 0.16);
+  --button: rgb(251 253 255 / 0.55);
+  --button-edge:
+    inset 0 1px 1.5px #fffffff0, inset 0 -1px 2px #ffffffc0,
+    0 0 0 0.5px var(--rim);
+  --field: rgb(255 255 255 / 0.56);
+  --accent: #ff9230;
+  --on-accent: white;
+  --base: 100dvh;
+  font:
+    12px/1.25 "SF Pro Text",
+    "StudyTimer UI",
+    sans-serif;
+  font-optical-sizing: auto;
+  color: var(--ink);
+}
+:root.dark {
+  color-scheme: dark;
+  --ink: #e6e6e8;
+  --secondary: rgb(241 242 245 / 0.6);
+  --glass: rgb(76 77 80 / 0.75);
+  --surface: #343438;
+  --track: rgb(255 255 255 / 0.075);
+  --thumb: #454547;
+  --divider: rgb(255 255 255 / 0.16);
+  --rim: rgb(0 0 0 / 0.24);
+  --button: rgb(35 35 37 / 0.39);
+  --button-edge:
+    inset 0 0.8px 1.5px #ffffff32, inset 0 -0.8px 1.5px #ffffff25,
+    0 0 0 0.5px var(--rim);
+  --field: rgb(22 22 24 / 0.8);
+}
+body {
+  margin: 0;
+  background: transparent;
+  user-select: none;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: 0;
+  cursor: default;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid Highlight;
+  outline-offset: 1px;
+}
+button:disabled {
+  opacity: 0.5;
+}
+[hidden],
+.sprite {
+  display: none !important;
+}
+.glyph {
+  height: 1em;
+  width: 1em;
+  display: inline-block;
+  fill: currentColor;
+  flex: none;
+  pointer-events: none;
+}
+#panel {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--glass);
+  border-radius: 26px;
+  box-shadow:
+    inset 0 1.2px 3px rgb(255 255 255 / 0.13),
+    inset 0 -1px 2px rgb(255 255 255 / 0.1);
+  transition: background-color 0.16s;
+}
+.dark #panel {
+  box-shadow:
+    inset 0 1.2px 3px rgb(255 255 255 / 0.075),
+    inset 0 -1px 2px rgb(255 255 255 / 0.05);
+}
+.solid #panel {
+  background: var(--surface);
+  box-shadow: none;
+}
+#face {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  height: var(--base);
+  padding-bottom: 8px;
+  container: face / size;
+}
+#handle {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  left: calc(50% - 26px);
+  top: 6px;
+  width: 52px;
+  height: 12px;
+  cursor: grab;
+}
+#handle:active {
+  cursor: grabbing;
+}
+#handle::after {
+  content: "";
+  border-radius: 10px;
+  width: 24px;
+  height: 3px;
+  background: var(--ink);
+  opacity: 0.29;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 12.5px 16px 3px;
+  height: 44.5px;
+  flex: none;
+}
+.circle,
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 7px;
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.14), transparent 65%),
+    var(--button);
+  border-radius: 999px;
+  box-shadow: var(--button-edge);
+  backdrop-filter: saturate(1.18) blur(7px);
+  color: #09090b;
+  font-weight: 550;
+  transition:
+    background-color 0.13s,
+    box-shadow 0.13s;
+}
+.dark :is(.circle, .pill) {
+  color: #fff;
+  background-image: linear-gradient(155deg, #ffffff05, transparent 70%);
+}
+.solid :is(.circle, .pill) {
+  background: color-mix(in srgb, var(--surface) 92%, var(--ink));
+  box-shadow: inset 0 0 0 0.5px var(--rim);
+  backdrop-filter: none;
+}
+:is(.circle, .pill):active {
+  filter: brightness(0.93);
+}
+.circle {
+  aspect-ratio: 1;
+  padding: 0;
+  flex: none;
+}
+#minimize,
+.icon {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+}
+#minimize {
+  font-size: 15px;
+}
+.icon {
+  background: transparent;
+  color: var(--secondary);
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  font-size: 14px;
+}
+.icon:hover {
+  color: var(--ink);
+}
+.segments {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: stretch;
+  flex: 1;
+  min-width: 0;
+  height: 18px;
+  background: var(--track);
+  border-radius: 5px;
+  touch-action: none;
+}
+.segments::before {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  inset-block: 0;
+  left: var(--x, 0px);
+  width: var(--w, 0px);
+  border-radius: 5px;
+  background: var(--thumb);
+  transition:
+    left 0.17s ease-out,
+    width 0.17s ease-out;
+}
+.segments.sliding::before {
+  transition: none;
+}
+.segments button {
+  position: relative;
+  flex: 1 0 auto;
+  color: inherit;
+  background: transparent;
+  white-space: nowrap;
+  padding: 0 1px;
+  font-size: clamp(8px, 4.12vw, 11px);
+  font-weight: 440;
+  line-height: 18px;
+  letter-spacing: -0.01em;
+}
+.segments button.divider::before {
+  content: "";
+  position: absolute;
+  height: 10px;
+  left: -0.25px;
+  top: 4px;
+  width: 0.7px;
+  background: var(--divider);
+}
+.segments button::after {
+  content: "";
+  position: absolute;
+  inset: -2px 0;
+}
+#dial {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  container: dial / size;
+  margin: 4px 0 5px;
+}
+#track {
+  position: absolute;
+  width: var(--diameter);
+  height: var(--diameter);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+#track svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+#track circle,
+#ring {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke-width: 4.5px;
+}
+.rail {
+  stroke: var(--divider);
+}
+#ring {
+  stroke: var(--accent);
+  stroke-linecap: round;
+}
+#flat {
+  position: absolute;
+  left: 16.25px;
+  right: 16.25px;
+  top: var(--bar-y);
+  height: 3.5px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--divider);
+  visibility: hidden;
+}
+#flat b {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  border-radius: inherit;
+  background: var(--accent);
+}
+#center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+#clock {
+  pointer-events: auto;
+  position: relative;
+  height: var(--clock-box);
+  line-height: var(--clock-box);
+  padding: 0;
+  background: transparent;
+  font-size: var(--clock-font);
+  font-weight: 310;
+  font-optical-sizing: auto;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+#clock .glyph {
+  position: absolute;
+  left: calc(100% + 5px);
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  transform: translateY(-50%);
+  color: var(--secondary);
+}
+#until,
+#period,
+#headerFinish {
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--caption, 13px);
+  line-height: 1.23;
+  font-weight: 440;
+  letter-spacing: -0.015em;
+}
+#period {
+  margin-top: 6px;
+}
+#until {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    height 0.19s ease-in-out,
+    opacity 0.16s ease-in-out,
+    margin 0.19s ease-in-out;
+}
+#until.live {
+  opacity: 1;
+  height: 1.23em;
+  margin-bottom: 6px;
+}
+#until .glyph,
+#headerFinish .glyph {
+  width: 0.87em;
+  height: 0.87em;
+}
+#headerFinish {
+  display: none;
+}
+footer {
+  display: flex;
+  width: calc(100% - 36px);
+  max-width: 340px;
+  margin-inline: auto;
+  height: var(--control-size, 38px);
+  gap: 8px;
+  flex: none;
+}
+footer .pill {
+  flex: 1;
+  min-width: 0;
+}
+footer .circle {
+  width: var(--control-size, 38px);
+}
+footer button {
+  font-size: var(--control-font, 13px);
+  white-space: nowrap;
+}
+footer .glyph {
+  width: 16px;
+  height: 16px;
+}
+#reset:disabled {
+  opacity: 1;
+}
+button.accent,
+.dark button.accent,
+.solid button.accent {
+  color: var(--on-accent);
+  background: var(--action, var(--accent));
+  box-shadow:
+    inset 0 0.8px 1.2px rgb(255 255 255 / 0.42),
+    inset 0 -0.8px 1px rgb(255 255 255 / 0.22),
+    0 0 0 0.4px var(--rim);
+}
+.solid button.accent {
+  box-shadow: none;
+}
+.compact header {
+  height: 35px;
+  padding: 13px 13px 0;
+}
+.compact #phases,
+.compact #until {
+  display: none;
+}
+.compact #flat {
+  opacity: 1;
+}
+#track {
+  opacity: 1;
+  transition:
+    opacity 0.21s ease-in-out,
+    top 0.26s ease-in-out,
+    transform 0.26s ease-in-out;
+}
+.compact #track {
+  top: calc(var(--bar-y) + 1.75px);
+  opacity: 0;
+  transform: translate(-50%, -50%) scaleY(0.22);
+}
+#flat {
+  visibility: visible;
+  opacity: 0;
+  transition: opacity 0.22s ease-in-out;
+}
+.compact #dial.running #center {
+  transform: translateY(7.5px);
+}
+.compact #center {
+  transition: transform 0.19s ease-in-out;
+}
+.compact #dial {
+  margin: 3px 0 6px;
+}
+.compact #center {
+  transform: translateY(4.5px);
+}
+.compact #period {
+  margin-top: 2px;
+}
+.compact #clock .glyph {
+  width: 9px;
+  height: 9px;
+  left: calc(100% + 4px);
+}
+.compact #headerFinish:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin: 0 auto;
+  font-size: 11px;
+}
+.compact footer {
+  height: 25px;
+}
+.compact footer .circle,
+.compact #reset {
+  width: 25px;
+  flex: none;
+}
+.compact footer .glyph {
+  width: 14px;
+  height: 14px;
+}
+#drawer {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  margin: 0 7px 0 13px;
+  padding: 8px 9px 8px 2px;
+  position: relative;
+}
+#panel:has(#drawer:not([hidden])) #face::after {
+  content: "";
+  position: absolute;
+  inset: auto 17px 0;
+  height: 0.6px;
+  background: var(--divider);
+}
+#drawer::-webkit-scrollbar {
+  width: 7px;
+}
+#drawer::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--ink) 33%, transparent);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background-clip: padding-box;
+}
+#panel.drawer-overflow {
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+#panel.drawer-overflow::-webkit-scrollbar {
+  display: none;
+}
+#panel.drawer-overflow #drawer {
+  flex: none;
+  overflow: visible;
+}
+#panel.drawer-overflow #gear {
+  position: fixed;
+  right: 13px;
+  top: 13px;
+  z-index: 3;
+  background: var(--surface);
+  border-radius: 50%;
+}
+fieldset {
+  padding: 0 0 7px;
+  margin: 0 0 7px;
+  border: none;
+  border-bottom: 1px solid var(--divider);
+  min-width: 0;
+}
+fieldset:last-child {
+  border: 0;
+  margin: 0;
+}
+legend {
+  padding: 0 0 4px;
+  color: var(--secondary);
+  font-size: 11px;
+  font-weight: 640;
+}
+fieldset:first-child legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(100%);
+  overflow: hidden;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 5px;
+  row-gap: 2px;
+  min-height: 23px;
+}
+.row:has(.segments) {
+  min-height: 29px;
+}
+.row .segments {
+  flex: 0 0 128px;
+  max-width: 100%;
+}
+.row.colorRow {
+  justify-content: flex-start;
+  gap: 9px;
+  min-height: 25px;
+  color: var(--secondary);
+}
+.colorWell {
+  height: 20px;
+  width: 36px;
+  border: 0.75px solid #ffffff78;
+  border-radius: 999px;
+}
+.row input[type="checkbox"] {
+  appearance: none;
+  width: 44px;
+  height: 20px;
+  border: none;
+  flex: none;
+  margin: 0;
+  border-radius: 99px;
+  background: var(--track);
+  position: relative;
+  transition: background 0.12s;
+  box-shadow: inset 0 0 0 0.5px var(--rim);
+}
+.row input[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 25px;
+  height: 16px;
+  background: #fff;
+  border-radius: 50px;
+  box-shadow: 0 1px 2px #0002;
+  transition: transform 0.14s ease-out;
+}
+.row input[type="checkbox"]:checked {
+  background: #087cff;
+  box-shadow: none;
+}
+.row input[type="checkbox"]:checked::before {
+  transform: translateX(15px);
+}
+.row input[type="range"] {
+  width: 55%;
+  accent-color: #087cff;
+}
+select,
+.duration-field {
+  background: var(--field);
+  border: 0.75px solid var(--rim);
+  border-radius: 5px;
+  padding: 2px 6px;
+}
+.duration-field {
+  font-variant-numeric: tabular-nums;
+  width: 61px;
+  height: 24px;
+  text-align: right;
+}
+.row:has(.duration-field) {
+  min-height: 27px;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.stepArrows {
+  border-radius: 4px;
+  background: var(--track);
+  display: grid;
+}
+.stepArrows button {
+  width: 17px;
+  height: 10px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: transparent;
+}
+.stepArrows .glyph {
+  width: 14px;
+  height: 12px;
+  transform: rotate(90deg);
+}
+.stepArrows button:last-child .glyph {
+  transform: rotate(-90deg);
+}
+.palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px 0;
+}
+.swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--rim);
+}
+.more {
+  border-radius: 5px;
+  background: var(--button);
+}
+#editor {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 10px;
+}
+.editBody {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding-inline: 16px;
+}
+h1 {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(16px, 7.9vw, 21px);
+  letter-spacing: -0.035em;
+  line-height: 1.18;
+  font-weight: 650;
+}
+.unitBlock,
+.units,
+.unitLabels {
+  width: 100%;
+  max-width: 302px;
+}
+.units,
+.unitLabels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 0.29em minmax(0, 1fr) 0.29em minmax(
+      0,
+      1fr
+    );
+  align-items: center;
+  text-align: center;
+}
+.units {
+  background: var(--field);
+  border: 0.5px solid var(--rim);
+  border-radius: 11px;
+  padding: 3px 9px;
+  font-size: clamp(23px, 15.5vw, 49px);
+  line-height: 1.18;
+  font-weight: 350;
+  letter-spacing: -0.055em;
+}
+.units input {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: center;
+  font: inherit;
+  letter-spacing: inherit;
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+  min-width: 0;
+}
+.units b {
+  font-weight: 300;
+  font-size: 0.86em;
+  color: var(--ink);
+}
+.unitLabels {
+  grid-template-columns: 1fr 1fr 1fr;
+  padding-inline: 5px;
+  font-size: 11px;
+  color: var(--secondary);
+  text-align: center;
+  margin-bottom: 4px;
+  font-weight: 510;
+}
+.unitLabels span:empty {
+  display: none;
+}
+.editBody > .pill {
+  min-width: 104px;
+  height: 28px;
+  padding: 0 12px;
+  font-size: 11px;
+}
+.review {
+  width: 100%;
+  max-width: 300px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  row-gap: 6px;
+  font-size: 13px;
+}
+.review strong {
+  text-align: right;
+  font-weight: 550;
+}
+.review :nth-last-child(-n + 2) {
+  border-top: 1px solid var(--divider);
+  padding-top: 5px;
+}
+.editing #gear {
+  visibility: hidden;
+}
+.compact #editor {
+  gap: 8px;
+}
+.compact .editBody {
+  gap: 4px;
+  padding-inline: 13px;
+}
+.compact .editBody h1 {
+  font-size: 14px;
+}
+.compact .units {
+  font-size: clamp(22px, 12vw, 30px);
+  line-height: 1.1;
+  padding: 1px 5px;
+  border-radius: 7px;
+}
+.compact .unitLabels {
+  font-size: 9px;
+  margin-bottom: 2px;
+}
+.compact #editor footer {
+  gap: 5px;
+  width: calc(100% - 26px);
+}
+.compact #editor footer button {
+  font-size: 11px;
+  padding-inline: 4px;
+}
+.compact #editor footer .noBreaks {
+  flex: 1.45;
+}
+.compact .review {
+  font-size: 11px;
+  row-gap: 2px;
+}
+@container face (max-height: 160px) {
+  .editBody h1 {
+    position: absolute;
+    top: 17px;
+    left: 40px;
+    right: 19px;
+    line-height: 1.08;
+  }
+  .compact .editBody h1 {
+    font-size: 12px;
+  }
+  .editBody {
+    justify-content: flex-end;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media (forced-colors: active) {
+  #panel,
+  .circle,
+  .pill,
+  .segments,
+  .units {
+    background: Canvas;
+    color: CanvasText;
+  }
+  .segments button[aria-pressed="true"],
+  button.accent {
+    background: Highlight;
+    color: HighlightText;
+  }
+  .rail {
+    stroke: GrayText;
+  }
+  #ring {
+    stroke: Highlight;
+  }
+}
+
+#clock span {
+  position: relative;
+  top: 0.025em;
+}
+
+#reset .glyph {
+  transform: scaleX(-1);
+}
